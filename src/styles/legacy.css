@@ -94,7 +94,7 @@
 .arch-node:nth-child(5){background:var(--surface)}
 .arch-ribbon div{background:var(--surface-blue)}
 .arch-ribbon div:nth-child(2){background:var(--surface-gold)}
-.footer-brand{display:inline-block;width:min(100%,380px);padding:10px;background:var(--background);margin:0 0 4px}.footer-brand img{display:block;width:100%;height:auto}
+.footer-brand{display:inline-block;width:min(100%,260px);padding:10px;background:var(--background);margin:0 0 4px}.footer-brand img{display:block;width:100%;height:auto}
 .footer-column strong{color:var(--brand-gold-light)}
 .footer-column a:hover{color:var(--brand-gold-light)}
 :where(.vision,.detail-band,.lab-stage,.footer,.hero-slide[data-tone="bridge"],.detail-hero.tone-navy) :focus-visible{outline-color:var(--focus-ring-on-dark)}
@@ -346,6 +346,6 @@
 
 @media (max-width: 550px) {
   .footer-brand {
-    width: min(100%, 220px);
+    width: min(100%, 180px);
   }
 }
