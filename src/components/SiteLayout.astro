@@ -1,0 +1,41 @@
+---
+import "../styles/tokens.css";
+import "../styles/legacy.css";
+import { organization, siteOrigin } from "../data/site.mjs";
+const { path, title, description, indexable = true } = Astro.props;
+const canonical = siteOrigin + path;
+---
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>{title}</title>
+<meta name="description" content={description}>
+{indexable && <link rel="canonical" href={canonical}>}
+{!indexable && <meta name="robots" content="noindex">}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gitamo Microelectronics Solutions">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={siteOrigin + "/brand/social.png"}>
+<meta property="og:image:alt" content="Gitamo Microelectronics Solutions logo">
+<meta name="twitter:card" content="summary_large_image">
+{path === '/' && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="announcement"><span class="dot"></span> GMS / RESILIENT INTELLIGENCE FOR A MORE DEMANDING WORLD</div>
+<div class="header-shell"><header class="header container">
+<a class="brand" href="/" aria-label="Gitamo Microelectronics Solutions home"><img src="/brand/gms-logo-header-transparent.webp" alt="Gitamo Microelectronics Solutions" width="1520" height="567" fetchpriority="high" decoding="async"></a>
+<nav class="nav" id="nav" aria-label="Primary navigation"><a href="/platform/" aria-current={path === "/platform/" ? "page" : undefined}>The platform</a><a href="/portfolio/" aria-current={path === "/portfolio/" ? "page" : undefined}>Portfolio</a><a href="/applications/" aria-current={path === "/applications/" ? "page" : undefined}>Applications</a><a href="/engineering/" aria-current={path === "/engineering/" ? "page" : undefined}>Engineering</a><a href="/company/" aria-current={path === "/company/" ? "page" : undefined}>Company</a><a href="/contact/" aria-current={path === "/contact/" ? "page" : undefined}>Contact</a></nav>
+<a href="/contact/" class="button header-cta">Explore an engagement <span>↗</span></a><button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button></header></div>
+<slot />
+<footer class="footer"><div class="container"><div class="footer-main"><div><a class="footer-brand" href="/" aria-label="Gitamo Microelectronics Solutions home"><img src="/brand/gms-logo-full-transparent.webp" alt="Gitamo Microelectronics Solutions — Innovative Electronics. A Smarter Tomorrow." width="1530" height="770" loading="eager" fetchpriority="low" decoding="async"></a><p>Gitamo Microelectronics Solutions. A focused perspective on rugged intelligence, electromagnetic resilience, thermal-aware packaging and the future of long-life electronics.</p></div><div class="footer-column"><strong>Platform</strong><a href="/platform/">GMS / ARC</a><a href="/portfolio/">Solution family</a><a href="/engineering/">Engineering process</a></div><div class="footer-column"><strong>Explore</strong><a href="/products/core/">ARC Core</a><a href="/products/guard/">ARC Guard</a><a href="/products/flux/">ARC Flux</a><a href="/products/bridge/">ARC Bridge</a></div><div class="footer-column"><strong>Company</strong><a href="/applications/">Applications</a><a href="/company/">About GMS</a><a href="/contact/">Start a conversation</a><a href="/contact/">Partner inquiries</a></div></div><div class="footer-legal"><span>© <span id="year">2026</span> GITAMO MICROELECTRONICS SOLUTIONS · ALL RIGHTS RESERVED</span><span>U.S. ENGINEERING OUTLOOK · INTERNATIONAL ENGAGEMENT</span><span>Product architecture concepts shown for discussion. Specifications and claims subject to project-specific validation.</span></div></div></footer>
+<script>import "../scripts/site.js";</script>
+</body>
+</html>

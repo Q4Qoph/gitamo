@@ -1,6 +1,6 @@
 # GMS / ARC
 
-Astro static website for Gitamo Microelectronics Solutions. The site preserves its editorial layout and hash-routed pages, uses the supplied GMS logo assets, and applies the navy, blue, gold, and white brand palette.
+Astro static website for Gitamo Microelectronics Solutions. The site preserves its editorial layout and static pages, uses the supplied GMS logo assets, and applies the navy, blue, gold, and white brand palette.
 
 ## Stack
 
@@ -9,7 +9,7 @@ Astro static website for Gitamo Microelectronics Solutions. The site preserves i
 - Cloudflare Workers Static Assets as the primary hosting target
 - Cloudflare Pages as a static-hosting alternative
 
-No Astro Cloudflare adapter is needed: this project has no Astro API routes, SSR pages, or server-side form handler. Astro builds the site to `dist/`.
+No Astro Cloudflare adapter is needed: this project has no runtime API routes, SSR pages, or server-side form handler. Astro builds the site to `dist/`.
 
 ## Local development
 
@@ -26,7 +26,7 @@ npm run preview
 
 ## Cloudflare Workers
 
-`wrangler.jsonc` points Workers Static Assets at `dist/` and uses the SPA fallback because current page navigation uses URL hashes. The `cf:preview` and `cf:deploy` scripts build first and invoke a pinned Wrangler 4 CLI. `cf:deploy` is an explicit production deployment command; it is never called by install, build, or CI.
+`wrangler.jsonc` points Workers Static Assets at `dist/` and serves a custom 404 for unknown paths. The `cf:preview` and `cf:deploy` scripts build first and invoke a pinned Wrangler 4 CLI. `cf:deploy` is an explicit production deployment command; it is never called by install, build, or CI.
 
 ```sh
 npm run cf:preview
@@ -45,8 +45,8 @@ No environment variables are required by the current site. The inquiry form crea
 
 ## SEO and known limitations
 
-- The app emits one static `/` document; internal navigation is hash-routed, so product and company views are not separate crawlable routes.
-- Open Graph title and description are set. There is no canonical URL, sitemap, or production domain configured.
+- Each main page and ARC product is a separate static document. Known legacy bookmarks redirect to their equivalent page.
+- The canonical domain is `https://gmsmicro.com`. The build generates robots.txt and a sitemap from the public routes.
 - No favicon was supplied as a standalone symbol asset, so none is configured.
 - Contact details remain placeholders and the form has no backend. Do not use it for sensitive engineering data.
 - The original prototype in `reference/` is internal and excluded from Git.

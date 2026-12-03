@@ -1,13 +1,13 @@
 # Deployment preparation
 
-The current app is a static Astro build. It has one generated `/` document and uses client-side hash routing for its existing views. It has no server endpoints, SSR pages, database bindings, or live contact submission. Use Workers Static Assets without `@astrojs/cloudflare`; add the Astro adapter only if server-rendered routes are later approved and implemented.
+The current app is a static Astro build. Astro pre-renders each public page and ARC product route. It has no server endpoints, SSR pages, database bindings, or live contact submission. Use Workers Static Assets without `@astrojs/cloudflare`; add the Astro adapter only if server-rendered routes are later approved and implemented.
 
 ## Current configuration
 
 - Worker name: `gitamo`
 - Compatibility date: `2026-11-02` (review/update on the deployment date)
 - Static asset directory: `./dist`
-- Unknown paths: SPA fallback to `index.html` for the existing hash router
+- Unknown paths: Custom `404.html` with HTTP 404
 - Worker entry point: none
 - Environment variables/secrets: none required
 - Production domain/account IDs: intentionally unset
@@ -33,7 +33,7 @@ See Cloudflare's [Astro on Workers guide](https://developers.cloudflare.com/work
 
 ## Configure secrets and environment variables
 
-The current `public/scripts/legacy.js` config has an empty inquiry endpoint and disabled submission/privacy gates. The form downloads a local text brief and sends no network request. No environment variable or Cloudflare secret is required today.
+The current `src/scripts/site.js` config has an empty inquiry endpoint and disabled submission/privacy gates. The form downloads a local text brief and sends no network request. No environment variable or Cloudflare secret is required today.
 
 If a real backend is approved later, define and document the exact variable names first. Add secret values in the Cloudflare dashboard or with `wrangler secret put NAME`; never commit actual values. Do not put credentials in GitHub Actions, `.env`, `.dev.vars`, or `wrangler.jsonc`. The current form must not be represented as a live submission endpoint.
 
@@ -48,7 +48,7 @@ npm run cf:preview
 
 For a dashboard-managed staging deployment, use a non-production Worker/environment and an approved preview URL. Confirm:
 
-- Home page, hash navigation, product views, and the footer load.
+- Home page, static navigation and old bookmark compatibility, product views, and the footer load.
 - Both `/brand/` WebP logos and generated CSS/JS assets return successfully.
 - The mobile menu and hero controls work at desktop and narrow widths.
 - The inquiry form downloads its local draft and does not claim to submit it.
@@ -61,8 +61,8 @@ Do not use a production custom domain for the initial preview.
 1. Obtain the client's approved domain and DNS instructions. No domain is configured in this repository.
 2. Add the domain in the Worker’s **Domains & Routes** settings only after explicit approval. Do not change DNS from this repository task.
 3. Wait for Cloudflare to validate the domain and issue HTTPS. Confirm the certificate is active before announcing the URL.
-4. Verify `/`, `/brand/gms-logo-header-transparent.webp`, `/brand/gms-logo-full-transparent.webp`, and the Workers SPA fallback over HTTPS.
-5. Review `robots.txt`, canonical metadata, Open Graph image, sitemap, favicon, privacy notice, and contact details once a production domain and launch content are approved. No canonical URL or sitemap is generated now because the domain is unknown and the site has one hash-routed HTML document.
+4. Verify `/`, `/brand/gms-logo-header-transparent.webp`, `/brand/gms-logo-full-transparent.webp`, and a genuine 404 response for unknown paths over HTTPS.
+5. Verify robots.txt, canonical metadata, the Open Graph image, and sitemap on `https://gmsmicro.com`.
 
 Workers Static Assets currently attaches `Content-Type`, an ETag, and a revalidation-oriented cache header by default; hashed assets can be cached efficiently. Review Cloudflare's [static asset headers](https://developers.cloudflare.com/workers/static-assets/headers/) before adding custom `_headers` rules.
 

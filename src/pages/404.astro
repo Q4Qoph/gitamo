@@ -1,0 +1,7 @@
+---
+import SiteLayout from "../components/SiteLayout.astro";
+import { notFound } from "../data/content.mjs";
+---
+<SiteLayout path="/404/" title="Page not found | GMS" description="Find the GMS page you were looking for." indexable={false}>
+  <main class="detail" set:html={notFound()} />
+</SiteLayout>
